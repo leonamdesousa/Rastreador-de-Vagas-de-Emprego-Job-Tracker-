@@ -1,0 +1,264 @@
+/* --- Base e Variáveis --- */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Tema Escuro Forçado */
+  color-scheme: dark;
+  color: #e2e8f0; 
+  background-color: #0f172a; /* Azul marinho muito escuro para o fundo */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Variáveis de Destaque */
+  --accent-color: #ec225e;
+  --accent-hover: #d41d52;
+  --card-bg: #1e293b;     /* Slate escuro para cards */
+  --border-color: #334155;
+  --text-muted: #94a3b8;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+a {
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+h1, h2, h3 { 
+  color: #ffffff;
+  margin-bottom: 0.5rem; 
+}
+
+h1 { font-size: 2.5em; line-height: 1.1; }
+
+/* --- Layout --- */
+main {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* --- Header & Navigation --- */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0f172a;
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo strong {
+  color: var(--accent-color);
+  font-size: 1.2rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.nav-link.ativo {
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+/* --- Formulário de Cadastro --- */
+.habit-form {
+  display: grid;
+  gap: 1.2rem;
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 3rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.habit-form label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.habit-form input {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #0f172a;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.habit-form input:focus {
+  border-color: var(--accent-color);
+}
+
+/* --- Cards de Hábito --- */
+ul { 
+  list-style: none; 
+  padding: 0; 
+  display: grid; 
+  gap: 1.5rem; 
+}
+
+.habit-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: left;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.habit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+}
+
+.habit-card-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.habit-card p {
+  color: var(--text-muted);
+  margin: 0.8rem 0;
+}
+
+.habit-card-acoes {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Botões --- */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.5em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-remover-card, .btn-remover {
+  background: transparent;
+  color: #f87171; /* Vermelho suave para apagar */
+  border: none;
+  padding: 0;
+}
+
+.btn-remover-card:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* --- Resumo e Páginas --- */
+.resumo {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.resumo-card {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.resumo-card strong {
+  display: block;
+  font-size: 2.5rem;
+  color: var(--accent-color);
+}
+
+.btn-primario {
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- Detalhes do Hábito --- */
+.detalhe-card {
+  text-align: left;
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.detalhe-info {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.detalhe-info li {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.detalhe-info strong {
+  color: var(--text-muted);
+  margin-right: 0.5rem;
+}
+
+/* Footer */
+footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
