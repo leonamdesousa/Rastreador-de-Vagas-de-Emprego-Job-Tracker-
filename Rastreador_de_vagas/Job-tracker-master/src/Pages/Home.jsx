@@ -3,6 +3,8 @@ import { useState } from "react"
 
 import CardMetrica from "../components/CardMetrica"
 import ListaVagas from "../components/ListaVagas"
+import DetalheVagas from "./DetalhesVaga"
+
 
 function Home({ vagas }) { //Thauan - Função para as vagas chegar no App, filtros para mostrar as vagas
     const [filtro, setFiltro] = useState("todas")
