@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 
-
 // thauan - vagas ja filtardas,  o filtro ativo e a função para mudar o filtro
 function ListaVagas({ vagas, filtro, setFiltro}){
 
@@ -21,7 +20,7 @@ function ListaVagas({ vagas, filtro, setFiltro}){
             </div>
       
            
-    {/* Essa parte vai percorrer o arrey de vagas e vai exibir um card para cada */}
+    {/* Essa parte vai percorrer o array de vagas e vai exibir um card para cada */}
    {/*Nova versão com usso do .map() um pouco diferente */}
             {vagasExibidas.map(vaga => (
                 <div key={vaga.id} style={{ border: '1px solid #ccc', margin: '10px', padding: '10px' }}>
