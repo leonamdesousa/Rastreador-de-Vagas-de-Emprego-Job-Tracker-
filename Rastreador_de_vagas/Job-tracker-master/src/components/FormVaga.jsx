@@ -1,10 +1,11 @@
-import { useState } from 'react'; 
+import { useContext, useState } from 'react'; 
 import { useNavigate } from 'react-router-dom';
+import { VagasContext } from '../contexts/VagaContext';
 
 
-function FormVaga({adicionarVaga})  {
-
-   const [empresa, setEmpresa] = useState('');
+function FormVaga()  {
+    const {adicionarVaga} = useContext(VagasContext)
+    const [empresa, setEmpresa] = useState('');
     const [cargo, setCargo] = useState('');
     const [status, setStatus] = useState('enviada');
     const navigate = useNavigate();

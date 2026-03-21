@@ -3,8 +3,11 @@ import { useState } from "react"
 
 import CardMetrica from "../components/CardMetrica"
 import ListaVagas from "../components/ListaVagas"
+import { useVagas} from "../contexts/VagaContext"
 
-function Home({ vagas }) { //Thauan - Função para as vagas chegar no App, filtros para mostrar as vagas
+function Home() { //Thauan - Função para as vagas chegar no App, filtros para mostrar as vagas
+    const { vagas } = useVagas()
+
     const [filtro, setFiltro] = useState("todas")
     const  vagasFiltradas = vagas.filter(v => filtro === "todas" ? true : v.status === filtro
       //Thauan - filtra o arreio vagas baseado no filtro ativo.  
